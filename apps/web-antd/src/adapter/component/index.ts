@@ -34,6 +34,7 @@ import { I18nSelect } from '#/components/i18n/i18n-select';
 import { I18nSelectToString } from '#/components/i18n/i18n-select-to-string';
 import { ImagePreview } from '#/components/image-preview';
 import { NumberRange } from '#/components/number-range';
+import { SearchSelect } from '#/components/search-select';
 import { SelectToString } from '#/components/select-to-string';
 import { Tinymce as RichTextarea } from '#/components/tinymce';
 import { FileUpload, ImageUpload } from '#/components/upload';
@@ -185,6 +186,7 @@ export type ComponentType =
   | 'RangePicker'
   | 'Rate'
   | 'RichTextarea'
+  | 'SearchSelect'
   | 'Select'
   | 'SelectToString'
   | 'Space'
@@ -249,6 +251,7 @@ async function initComponentAdapter() {
     Input: withDefaultPlaceholder(Input, 'input'),
     InputNumber: withDefaultPlaceholder(InputNumber, 'input'),
     NumberRange,
+    SearchSelect,
     SelectToString,
     InputPassword: withDefaultPlaceholder(InputPassword, 'input'),
     Mentions: withDefaultPlaceholder(Mentions, 'input'),

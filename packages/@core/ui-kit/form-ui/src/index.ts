@@ -11,3 +11,4 @@ export type {
 export * from './use-vben-form';
 // export { default as VbenForm } from './vben-key-message-form.vue';
 export * as z from 'zod';
+export { useFormValues } from 'vee-validate';

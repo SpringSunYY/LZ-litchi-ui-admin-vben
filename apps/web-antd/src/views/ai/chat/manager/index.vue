@@ -19,7 +19,7 @@ const activeTabName = ref('conversation');
       <DocAlert title="AI 对话聊天" url="https://doc.iocoder.cn/ai/chat/" />
     </template>
 
-    <Tabs v-model:active-key="activeTabName">
+    <Tabs v-model:active-key="activeTabName" class="chat-manager-tabs">
       <Tabs.TabPane :tab="$t('ai.chat.conversation.list')" key="conversation">
         <ChatConversationList />
       </Tabs.TabPane>
@@ -29,3 +29,24 @@ const activeTabName = ref('conversation');
     </Tabs>
   </Page>
 </template>
+
+<style lang="scss" scoped>
+.chat-manager-tabs {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  :deep(.ant-tabs-content-holder) {
+    flex: 1;
+    min-height: 0;
+  }
+
+  :deep(.ant-tabs-content) {
+    height: 100%;
+  }
+
+  :deep(.ant-tabs-tabpane) {
+    height: 100%;
+  }
+}
+</style>

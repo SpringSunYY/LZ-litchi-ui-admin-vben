@@ -6,12 +6,13 @@ import type { AlertProps, BeforeCloseScope, PromptProps } from './alert';
 
 import { h, nextTick, ref, render } from 'vue';
 
-import { $t } from '@vben/locales';
-
+import { useSimpleLocale } from '@vben-core/composables';
 import { Input, VbenRenderContent } from '@vben-core/shadcn-ui';
 import { isFunction, isString } from '@vben-core/shared/utils';
 
 import Alert from './alert.vue';
+
+const { $t } = useSimpleLocale();
 
 const alerts = ref<Array<{ container: HTMLElement; instance: Component }>>([]);
 
@@ -77,7 +78,7 @@ export function vbenAlert(
       },
       ...options,
       open: true,
-      title: options.title ?? $t('ui.common.prompt'),
+      title: options.title ?? $t.value('ui.common.prompt'),
     };
 
     // 创建Alert组件的VNode

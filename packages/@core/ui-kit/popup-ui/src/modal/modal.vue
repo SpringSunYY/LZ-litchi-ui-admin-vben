@@ -3,9 +3,11 @@ import type { ExtendedModalApi, ModalProps } from './modal';
 
 import { computed, nextTick, provide, ref, unref, useId, watch } from 'vue';
 
-import { $t } from '@vben/locales';
-
-import { useIsMobile, usePriorityValues } from '@vben-core/composables';
+import {
+  useIsMobile,
+  usePriorityValues,
+  useSimpleLocale,
+} from '@vben-core/composables';
 import { Expand, Shrink } from '@vben-core/icons';
 import {
   Dialog,
@@ -51,6 +53,7 @@ provide('DISMISSABLE_MODAL_ID', id);
 
 const { isMobile } = useIsMobile();
 const state = props.modalApi?.useStore?.();
+const { $t } = useSimpleLocale();
 
 const {
   appendToMain,
@@ -188,10 +191,10 @@ async function pointerDownOutside(e: Event) {
     await vbenConfirm({
       content:
         externalCloseConfirmTip.value ||
-        $t('ui.actionMessage.externalCloseTip'),
+        $t.value('ui.actionMessage.externalCloseTip'),
       title:
         externalCloseConfirmTitle.value ||
-        $t('ui.actionMessage.externalCloseConfirm'),
+        $t.value('ui.actionMessage.externalCloseConfirm'),
       icon: 'warning',
       showCancel: true,
     });

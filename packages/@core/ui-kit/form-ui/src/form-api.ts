@@ -29,7 +29,7 @@ import {
 function getDefaultState(): VbenFormProps {
   return {
     actionWrapperClass: '',
-    collapsed: false,
+    collapsed: true,
     collapsedRows: 1,
     collapseTriggerResize: false,
     commonConfig: {},
@@ -366,7 +366,7 @@ export class FormApi {
 
     if (!hasField) {
       console.error(
-        'All items in the schema array must have a valid `fieldName` property to be updated',
+        'All oderItems in the schema array must have a valid `fieldName` property to be updated',
       );
       return;
     }

@@ -1,20 +1,22 @@
 <script setup lang="ts">
 import { computed, toRaw, unref, watch } from 'vue';
 
-import { $t } from '@vben/locales';
+import { useSimpleLocale } from '@vben-core/composables';
 import { VbenExpandableArrow } from '@vben-core/shadcn-ui';
 import { cn, isFunction, triggerWindowResize } from '@vben-core/shared/utils';
 
 import { COMPONENT_MAP } from '../config';
 import { injectFormProps } from '../use-form-context';
 
+const { $t } = useSimpleLocale();
+
 const [rootProps, form] = injectFormProps();
 
-const collapsed = defineModel({ default: false });
+const collapsed = defineModel({ default: true });
 
 const resetButtonOptions = computed(() => {
   return {
-    content: $t('ui.common.reset'),
+    content: $t.value('ui.common.reset'),
     show: true,
     ...unref(rootProps).resetButtonOptions,
   };
@@ -22,7 +24,7 @@ const resetButtonOptions = computed(() => {
 
 const submitButtonOptions = computed(() => {
   return {
-    content: $t('ui.common.submit'),
+    content: $t.value('ui.common.submit'),
     show: true,
     ...unref(rootProps).submitButtonOptions,
   };

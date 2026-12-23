@@ -3,9 +3,11 @@ import type { DrawerProps, ExtendedDrawerApi } from './drawer';
 
 import { computed, provide, ref, unref, useId, watch } from 'vue';
 
-import { $t } from '@vben/locales';
-
-import { useIsMobile, usePriorityValues } from '@vben-core/composables';
+import {
+  useIsMobile,
+  usePriorityValues,
+  useSimpleLocale,
+} from '@vben-core/composables';
 import { X } from '@vben-core/icons';
 import {
   Separator,
@@ -49,6 +51,7 @@ provide('DISMISSABLE_DRAWER_ID', id);
 
 const wrapperRef = ref<HTMLElement>();
 const { isMobile } = useIsMobile();
+const { $t } = useSimpleLocale();
 
 const state = props.drawerApi?.useStore?.();
 
@@ -128,10 +131,10 @@ async function pointerDownOutside(e: Event) {
     await vbenConfirm({
       content:
         externalCloseConfirmTip.value ||
-        $t('ui.actionMessage.externalCloseTip'),
+        $t.value('ui.actionMessage.externalCloseTip'),
       title:
         externalCloseConfirmTitle.value ||
-        $t('ui.actionMessage.externalCloseConfirm'),
+        $t.value('ui.actionMessage.externalCloseConfirm'),
       icon: 'warning',
       showCancel: true,
     });

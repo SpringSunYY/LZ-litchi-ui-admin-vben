@@ -18,7 +18,7 @@ import { provideFormProps, useFormInitial } from './use-form-context';
 interface Props extends VbenFormProps {}
 const props = withDefaults(defineProps<Props>(), {
   actionWrapperClass: '',
-  collapsed: false,
+  collapsed: true,
   collapsedRows: 1,
   commonConfig: () => ({}),
   handleReset: undefined,
@@ -40,7 +40,7 @@ const { delegatedSlots, form } = useFormInitial(props);
 provideFormProps([props, form]);
 
 const handleUpdateCollapsed = (value: boolean) => {
-  currentCollapsed.value = !!value;
+  currentCollapsed.value = value;
 };
 
 watchEffect(() => {

@@ -283,6 +283,7 @@ export interface FormRenderProps<
   arrayToStringFields?: ArrayToStringFields;
   /**
    * 是否展开，在showCollapseButton=true下生效
+   * @default true
    */
   collapsed?: boolean;
   /**

@@ -13,7 +13,7 @@ import { accessRoutes, coreRouteNames } from '#/router/routes';
 import { useAuthStore, useDictStore } from '#/store';
 
 import { generateAccess } from './access';
-import { getAndClearPendingExtraTitle } from './state';
+import { getPendingExtraTitle } from './state';
 
 /**
  * 通用守卫配置
@@ -34,10 +34,10 @@ function setupCommonGuard(router: Router) {
   });
 
   router.beforeResolve((to) => {
-    // 从模块级变量中获取本次导航的追加标题
-    const extraTitle = getAndClearPendingExtraTitle();
+    // 从缓存中获取本次导航的追加标题（刷新同一页面仍有效）
+    const extraTitle = getPendingExtraTitle(to.fullPath);
     if (extraTitle) {
-      to.meta.extraTitle = String(extraTitle);
+      to.meta.extraTitle = extraTitle;
     }
   });
 

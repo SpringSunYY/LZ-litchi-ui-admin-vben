@@ -32,12 +32,12 @@ function onRefresh() {
 
 /** 创建菜单 */
 function handleCreate() {
-  formModalApi.setData({}).open();
+  formModalApi.setData({ parentId: 0 }).open();
 }
 
 /** 添加下级菜单 */
 function handleAppend(row: SystemMenuApi.Menu) {
-  formModalApi.setData({ pid: row.id }).open();
+  formModalApi.setData({ parentId: row.id }).open();
 }
 
 /** 编辑菜单 */

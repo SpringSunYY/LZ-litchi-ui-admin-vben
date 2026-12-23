@@ -11,6 +11,8 @@ import type {
 import { ref, unref } from 'vue';
 import { createI18n } from 'vue-i18n';
 
+import { useSimpleLocale } from '@vben-core/composables';
+
 /** i18n 远程消息缓存 key */
 const I18N_CACHE_PREFIX = 'i18n_messages';
 /** i18n 更新key */
@@ -89,6 +91,8 @@ export const i18n = createI18n({
     return current as null | string;
   },
 });
+
+const { setSimpleLocale } = useSimpleLocale();
 
 export const $t = (...args: unknown[]) => (i18n.global as any).t(...args);
 
@@ -196,11 +200,39 @@ export function loadLocalesMapFromDir(
 }
 
 /**
+ * Convert nested object to flat key-value map for simple locale lookup.
+ * e.g. { ui: { common: { reset: "Reset" } } } → { "ui.common.reset": "Reset" }
+ */
+function flattenMessages(
+  nested: Record<string, any>,
+  prefix = '',
+): Record<string, string> {
+  const result: Record<string, string> = {};
+  for (const [key, value] of Object.entries(nested)) {
+    if (value === null || value === undefined) continue;
+    const path = prefix ? `${prefix}.${key}` : key;
+    if (typeof value === 'object') {
+      Object.assign(result, flattenMessages(value, path));
+    } else {
+      result[path] = String(value);
+    }
+  }
+  return result;
+}
+
+/**
  * Set i18n language
  * @param locale
  */
 function setI18nLanguage(locale: Locale) {
   i18n.global.locale.value = locale;
+
+  // 同步平键消息到 @core 层的轻量 locale（@core 包不能依赖 @vben/locales）
+  const localeMessages = i18n.global.getLocaleMessage(locale) as Record<
+    string,
+    any
+  >;
+  setSimpleLocale(locale, flattenMessages(localeMessages));
 
   document?.querySelector('html')?.setAttribute('lang', locale);
 }

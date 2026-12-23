@@ -186,8 +186,8 @@ defineExpose({
 </script>
 <template>
   <TreeRoot
-    :get-key="(item) => get(item, valueField)"
-    :get-children="(item) => get(item, childrenField)"
+    :get-key="(item) => get(item, valueField!)"
+    :get-children="(item) => get(item, childrenField!)"
     :items="treeData"
     :model-value="treeValue"
     v-model:expanded="expanded as string[]"
@@ -290,10 +290,10 @@ defineExpose({
           <slot name="node" v-bind="item">
             <IconifyIcon
               class="size-4"
-              v-if="showIcon && get(item.value, iconField)"
-              :icon="get(item.value, iconField)"
+              v-if="showIcon && get(item.value, iconField!)"
+              :icon="get(item.value, iconField!)"
             />
-            {{ get(item.value, labelField) }}
+            {{ get(item.value, labelField!) }}
           </slot>
         </div>
       </TreeItem>

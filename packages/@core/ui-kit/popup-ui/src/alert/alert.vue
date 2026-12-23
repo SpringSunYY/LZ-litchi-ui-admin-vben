@@ -5,8 +5,7 @@ import type { AlertProps } from './alert';
 
 import { computed, h, nextTick, ref } from 'vue';
 
-import { $t } from '@vben/locales';
-
+import { useSimpleLocale } from '@vben-core/composables';
 import {
   CircleAlert,
   CircleCheckBig,
@@ -40,6 +39,8 @@ const emits = defineEmits(['closed', 'confirm', 'opened']);
 const open = defineModel<boolean>('open', { default: false });
 const components = globalShareState.getComponents();
 const isConfirm = ref(false);
+
+const { $t } = useSimpleLocale();
 
 function onAlertClosed() {
   emits('closed', isConfirm.value);
