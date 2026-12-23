@@ -154,9 +154,10 @@ export const getBoolDictOptions = (dictType: string) => {
 
 enum DICT_TYPE {
   AI_GENERATE_MODE = 'ai_generate_mode', // AI 生成模式
-  AI_IMAGE_STATUS = 'ai_image_status', // AI 图片状态
 
+  AI_IMAGE_STATUS = 'ai_image_status', // AI 图片状态
   AI_MCP_CLIENT_NAME = 'ai_mcp_client_name', // AI MCP Client 名字
+
   AI_MODEL_TYPE = 'ai_model_type', // AI 模型类型
   AI_MUSIC_STATUS = 'ai_music_status', // AI 音乐状态
   // ========== AI - 人工智能模块  ==========
@@ -177,13 +178,14 @@ enum DICT_TYPE {
   BPM_TASK_STATUS = 'bpm_task_status',
   BROKERAGE_BANK_NAME = 'brokerage_bank_name', // 佣金提现银行
   BROKERAGE_BIND_MODE = 'brokerage_bind_mode', // 分销关系绑定模式
-
   BROKERAGE_ENABLED_CONDITION = 'brokerage_enabled_condition', // 分佣模式
+
   BROKERAGE_RECORD_BIZ_TYPE = 'brokerage_record_biz_type', // 佣金业务类型
   BROKERAGE_RECORD_STATUS = 'brokerage_record_status', // 佣金状态
   BROKERAGE_WITHDRAW_STATUS = 'brokerage_withdraw_status', // 佣金提现状态
   BROKERAGE_WITHDRAW_TYPE = 'brokerage_withdraw_type', // 佣金提现类型
   COMMON_STATUS = 'common_status',
+  COMMON_WHETHER = 'common_whether', // 通用是/否
   // ========== CRM - 客户管理模块 ==========
   CRM_AUDIT_STATUS = 'crm_audit_status', // CRM 审批状态
   CRM_BIZ_TYPE = 'crm_biz_type', // CRM 业务类型
@@ -228,7 +230,7 @@ enum DICT_TYPE {
   INFRA_JOB_STATUS = 'infra_job_status',
 
   INFRA_OPERATE_TYPE = 'infra_operate_type',
-
+  INFRA_PRINT_TEMPLATE_BIZ_TYPE = 'infra_print_template_biz_type', // 打印模板的业务类型
   MEMBER_EXPERIENCE_BIZ_TYPE = 'member_experience_biz_type', // 会员经验业务类型
   // ========== Member 会员模块 ==========
   MEMBER_POINT_BIZ_TYPE = 'member_point_biz_type', // 积分的业务类型

@@ -50,7 +50,11 @@
     "processing": "处理中...",
     "updateSuccess": "{0}更新成功",
     "submitConfirm": "您确定要提交{0}吗？",
-    "pasteSuccess": "成功粘贴 {0} 条{1}"
+    "pasteSuccess": "成功粘贴 {0} 条{1}",
+    "submittingAudit": "正在提交审批 {0} ...",
+    "submitAuditSuccess": "{0} 提交成功",
+    "antiAuditing": "正在反审批 {0} ...",
+    "antiAuditSuccess": "{0} 反审批成功"
   },
   "placeholder": {
     "input": "请输入{0}",
@@ -163,6 +167,13 @@
       "busy": "正在粘贴上传，请稍候",
       "success": "成功上传 {0} 个文件"
     }
+  },
+  "printTemplateEditor": {
+    "editorTip": "在编辑器中输入 {'@'} 可插入「字段加载配置」中的字段，保存后回填到模板内容"
+  },
+  "printTemplateRender": {
+    "print": "打印",
+    "summary": "合计"
   },
   "cropper": {
     "selectImage": "选择图片",

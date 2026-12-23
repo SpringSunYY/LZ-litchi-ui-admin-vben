@@ -1,5 +1,29 @@
 import { isEmpty, isString, isUndefined } from './inference';
 
+export function formateToYuan(value: number, t?: (key: string) => string) {
+  if (isEmpty(value) || isUndefined(value)) return '';
+  // 金额单位为「元」，不做除以 100 的处理
+  return `${erpPriceInputFormatter(value)}${t?.('ui.amount.yuan')}`;
+}
+
+/**
+ * 百分比：保留指定小数位并追加 %
+ *
+ * 例如说：12.50%
+ *
+ * @param num 百分比数值（已是百分数，不再乘以 100）
+ * @param digit 小数位，默认 2
+ */
+export function formatePercent(
+  num: number | string | undefined,
+  digit: number = 2,
+): string {
+  if (isEmpty(num) || isUndefined(num)) return '';
+  const parsed = isString(num) ? Number.parseFloat(num) : num;
+  if (Number.isNaN(parsed)) return '';
+  return `${parsed.toFixed(digit)}%`;
+}
+
 /**
  * 将一个整数转换为分数保留传入的小数
  * @param num

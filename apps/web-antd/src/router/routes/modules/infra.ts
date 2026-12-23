@@ -37,6 +37,31 @@ const routes: RouteRecordRaw[] = [
       },
     ],
   },
+  {
+    path: '/infra/print-template/edit',
+    name: 'InfraPrintTemplateEdit',
+    component: () => import('#/views/infra/print/template/modules/form.vue'),
+    meta: {
+      title: '打印模板编辑',
+      i18n: 'infra.printTemplate.edit.menu',
+      activePath: '/infra/print-template',
+      hideInMenu: true,
+      keepAlive: false,
+    },
+  },
+  {
+    // 打印：由业务页「打印」按钮选好模板后跳转过来，模板与数据经路由 state 传递
+    path: '/infra/print',
+    name: 'InfraPrint',
+    component: () => import('#/views/infra/print/print.vue'),
+    meta: {
+      title: '打印',
+      i18n: 'infra.print.menu',
+      activePath: '/infra/print',
+      hideInMenu: true,
+      keepAlive: false,
+    },
+  },
 ];
 
 export default routes;

@@ -50,7 +50,11 @@
     "processing": "Processing...",
     "updateSuccess": "{0} updated successfully",
     "submitConfirm": "Are you sure you want to submit {0}?",
-    "pasteSuccess": "Successfully pasted {0} {1}"
+    "pasteSuccess": "Successfully pasted {0} {1}",
+    "submittingAudit": "Submitting approval {0} ...",
+    "submitAuditSuccess": "{0} submitted successfully",
+    "antiAuditing": "Anti-approving {0} ...",
+    "antiAuditSuccess": "{0} anti-approved successfully"
   },
   "placeholder": {
     "input": "Please enter {0}",
@@ -163,6 +167,13 @@
       "busy": "Paste upload in progress, please wait",
       "success": "Successfully uploaded {0} files"
     }
+  },
+  "printTemplateEditor": {
+    "editorTip": "Type {'@'} in the editor to insert fields from the field config; content is written back after saving"
+  },
+  "printTemplateRender": {
+    "print": "Print",
+    "summary": "Total"
   },
   "cropper": {
     "selectImage": "Select Image",
